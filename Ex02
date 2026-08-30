@@ -1,0 +1,48 @@
+package Regex;
+import java.util.Scanner;
+public class Ex02Session05 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String emailRegex =
+                "^[A-Za-z0-9._%+-]+@(rikkei\\.edu\\.vn|gmail\\.com)$";
+        String phoneRegex =
+                "^(03[2-9]|05[25689]|07[06789]|08[1-9]|09[0-46-9])\\d{7}$";
+        System.out.println("--- HỆ THỐNG THẨM ĐỊNH FORM ĐĂNG KÝ ONLINE ---");
+        System.out.print("Nhập địa chỉ Email: ");
+        String email = scanner.nextLine().trim();
+        System.out.print("Nhập Số điện thoại: ");
+        String phone = scanner.nextLine().trim();
+        boolean isEmailValid = email.matches(emailRegex);
+        boolean isPhoneValid = phone.matches(phoneRegex);
+        System.out.println();
+        System.out.println("+-------------------------------------------------------+");
+        System.out.println("|            KẾT QUẢ XÁC THỰC DỮ LIỆU REGEX           |");
+        System.out.println("+-------------------------------------------------------+");
+        System.out.printf("| Email đăng ký:      %-32s |%n", email);
+        if (isEmailValid) {
+            System.out.printf("| Trạng thái Email:   %-32s |%n", "HỢP LỆ (Valid)");
+        } else {
+            System.out.printf("| Trạng thái Email:   %-32s |%n", "KHÔNG HỢP LỆ (Invalid)");
+        }        System.out.printf("| SĐT đăng ký:        %-32s |%n", phone);
+        if (isPhoneValid) {
+            System.out.printf("| Trạng thái SĐT:     %-32s |%n", "HỢP LỆ (Valid)");
+        } else {
+            System.out.printf("| Trạng thái SĐT:     %-32s |%n", "KHÔNG HỢP LỆ (Invalid)");
+        }
+        if (isEmailValid && isPhoneValid) {
+            System.out.printf("| KẾT QUẢ CHUNG:      %-32s |%n",
+                    "HỒ SƠ ĐẠT CHUẨN ĐỊNH DẠNG");
+        } else {
+            System.out.printf("| KẾT QUẢ CHUNG:      %-32s |%n",
+                    "HỒ SƠ KHÔNG ĐẠT");
+            if (!isEmailValid) {
+                System.out.printf("| Lỗi:                %-32s |%n",
+                        "Email sai định dạng");
+            }
+            if (!isPhoneValid) {
+                System.out.printf("| Lỗi:                %-32s |%n",
+                        "SĐT sai định dạng");
+            }
+        }
+    }
+}
